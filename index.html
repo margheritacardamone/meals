@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meal prep · calendario</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#faf6f0">
+
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2b2b2b;--mut:#7a7a7a;--acc:#c8553d;--line:#e6ded3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b19;--card:#292624;--ink:#f1ece4;--mut:#a39c92;--line:#3a3632;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b19;--card:#292624;--ink:#f1ece4;--mut:#a39c92;--line:#3a3632;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Poppins,system-ui,sans-serif;padding:20px 16px 60px;max-width:1100px;margin:auto}
+h1{font-size:26px;margin:0 0 2px;font-weight:700}.k{color:var(--acc);font-weight:700;font-size:11px;letter-spacing:.08em}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer}
+button.on,button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wk{display:flex;align-items:center;gap:12px;margin-bottom:14px}.wk b{font-size:18px;flex:1;text-align:center}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.d h3{margin:0 0 8px;font-size:14px;color:var(--acc)}.d label{display:block;font-size:11px;color:var(--mut);margin-top:6px}
+select,input,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;font-size:13px}
+.chip button{border:0;padding:0 6px;background:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.card span{flex:1}.card small{color:var(--mut);display:block}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+form{display:grid;gap:8px;margin-top:14px}textarea{min-height:90px}
+.hint{color:var(--mut);font-size:12px}
+.ag{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0000001f;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.ag:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.ag:after{content:"";position:absolute;left:calc(50% - 9px);top:0;bottom:0;width:18px;background:radial-gradient(circle,var(--bg) 5px,var(--line) 6px,transparent 7px) repeat-y center/18px 38px}
+.pg{padding:18px 26px 22px}.pg:first-child{padding-right:34px}.pg:last-child{padding-left:34px}
+.dy{display:grid;grid-template-columns:58px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;min-height:92px}
+.dy .n{text-align:center}.dy .n b{display:block;font-size:32px;line-height:1.05;color:var(--acc);font-weight:700}.dy .n small{font-size:10.5px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;font-weight:500}
+.ln{display:flex;gap:8px;align-items:center;border-bottom:1px dotted var(--line);padding:2px 0 3px}.ln i{font-style:normal;font-size:9.5px;color:var(--mut);width:46px;letter-spacing:.08em;flex:none}
+.ln select{border:0;background:transparent;padding:4px 0}
+@media(max-width:760px){.ag{grid-template-columns:1fr}.ag:before,.ag:after{display:none}.pg:first-child,.pg:last-child{padding:18px 20px 4px}}
+.mo{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #0000001a}
+.mo>*{background:var(--card);min-height:92px;padding:6px 7px;font-size:11px;border:0;border-radius:0;text-align:left;display:block;overflow:hidden}
+.mo .h{min-height:0;text-align:center;font-weight:700;color:var(--mut);padding:8px 0}.mo b{font-size:14px;display:block}.mo .off{opacity:.45}
+.mo button:not(.off):hover{background:var(--bg)}.mo em{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);margin-top:2px;border-left:3px solid var(--c);padding-left:4px}
+.mt{text-transform:capitalize}
+.op{padding:0 6px;border:0;background:none;color:var(--acc);flex:none;font-size:16px}em[data-o],.chip [data-o]{cursor:pointer}
+.sl{aspect-ratio:16/9;container-type:inline-size;background:#faf6f0;color:#2b2b2b;display:grid;grid-template-columns:35.4% 1fr;border-radius:12px;overflow:hidden;margin-bottom:16px;border:1px solid #e6ded3;font-family:Poppins,system-ui,sans-serif}
+.sl .l{display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,#fff)}.sl .l svg{width:75%}
+.sl .r{padding:3.6cqw 4cqw;display:flex;flex-direction:column;gap:1.3cqw;min-width:0}
+.sl .tg{font-size:1cqw;font-weight:700;letter-spacing:.08em;color:#c8553d}
+.sl h2{font-size:3.3cqw;line-height:1.15;margin:0;font-weight:700}.sl .m{font-size:1.3cqw;color:#c8553d;font-weight:500}
+.sl .lb{font-size:.9cqw;font-weight:700;color:#7a7a7a;letter-spacing:.08em;margin-top:.6cqw}
+.sl .ig{display:grid;grid-template-columns:1fr 1fr;gap:.3cqw 2cqw;font-size:1.5cqw}.sl .ig div{border-bottom:1px solid #e6ded3;padding:.3cqw 0}.sl b.q{color:#c8553d}
+.sl ol{margin:0;padding:0;list-style:none;font-size:1.5cqw;line-height:1.4;counter-reset:n}.sl li{counter-increment:n;display:flex;gap:1cqw;margin:.4cqw 0}
+.sl li:before{content:counter(n);color:#c8553d;font-weight:700;width:1.6cqw;flex:none}
+.sl .nt{background:#f1eadf;border-left:.3cqw solid #c8553d;border-radius:.5cqw;padding:.9cqw 1.4cqw;font-size:1.3cqw}
+.sl.cv{background:#faf6f0}.sl.cv .l{background:#c8553d;color:#fff;padding:3cqw;text-align:left;place-items:end start}.sl.cv .l div{font-size:5.2cqw;font-weight:700;line-height:1.05}
+.sl table{border-collapse:collapse;font-size:1.35cqw;width:100%}.sl td,.sl th{padding:.45cqw .8cqw;border-bottom:1px solid #e6ded3;text-align:left}.sl th{background:#2b2b2b;color:#fff}
+@media print{@page{size:A4 landscape;margin:0}body{padding:0;max-width:none;background:#fff}.ui{display:none!important}.sl{border-radius:0;margin:0;border:0;width:100vw;break-after:page}}
+
+body{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom));}nav{position:fixed;z-index:10;bottom:0;left:0;right:0;margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:nowrap;justify-content:center;gap:4px}nav button{flex:1;max-width:150px;border:0;border-radius:12px;font-size:12px;padding:12px 2px;min-height:44px}button{min-height:44px}input,select,textarea{font-size:16px;min-height:44px}.op{min-width:44px}.ln select{min-width:0}.card{flex-wrap:wrap}.card span{min-width:150px}.dy{grid-template-columns:48px minmax(0,1fr)}.wk b{font-size:16px}.sl{font-family:inherit}.sl .r{min-width:0}.settings{display:grid;gap:12px}.settings textarea{min-height:180px}.mo>*{min-width:0}.mo em{font-size:9px}.mo button{padding:5px 3px}
+@media(max-width:600px){.sl{aspect-ratio:auto;display:block;container-type:normal}.sl .l{height:125px}.sl .l svg{height:110px;width:110px}.sl .r{padding:18px;gap:10px}.sl .tg,.sl .lb{font-size:11px}.sl h2{font-size:24px}.sl .m,.sl .nt,.sl ol,.sl .ig,.sl table{font-size:14px}.sl .ig{grid-template-columns:1fr;gap:5px}.sl li{gap:8px;margin:6px 0}.sl li:before{width:20px}.sl .nt{padding:12px}.sl.cv .l div{font-size:24px}.mo>*{min-height:66px}.pg:first-child,.pg:last-child{padding:8px 12px}.ln i{width:42px}}
+@media print{nav{display:none!important}body{padding:0}.sl{break-inside:avoid}}
+</style></head><body>
+<div class="ui"><div class="k">MEAL PREP</div><h1>Calendario delle ricette</h1>
+<nav id="nav"></nav></div><main id="main"></main>
+<script>
+const R=(id,name,tag,color,meta,ings,steps,note)=>({id,name,tag,color,meta,ings:ings.split(';').map(x=>x.split('|')),steps:steps.split('~'),note:note||''});
+const SEED=[
+R('fa','Farro con zucca, ceci e feta','Pranzo','#d8c291','2 pranzi · lunedì e giovedì','160 g|farro;360 g|zucca;240 g|ceci sgocciolati;80 g|feta;q.b.|limone;q.b.|olio EVO e rosmarino','Cuoci il farro in acqua salata e scolalo.~Taglia la zucca a cubetti e arrostiscila a 200 °C per 25-30 minuti.~Mescola farro, zucca e ceci e condisci con limone, olio EVO e rosmarino.~Dividi in due porzioni.','Congela la porzione di giovedì senza la feta, che aggiungerai dopo lo scongelamento.'),
+R('ra','Pasta al ragù di tofu e lenticchie','Pranzo','#b5472f','3 pranzi · martedì, venerdì e sabato','255 g|pasta;250 g|tofu compatto;240 g|lenticchie cotte;500 g|passata di pomodoro;1|carota, 1 cipolla, sedano;q.b.|olio EVO e parmigiano','Prepara il soffritto. Strizza il tofu, sbriciolalo a mano e rosolalo nel soffritto finché è dorato.~Aggiungi le lenticchie e la passata di pomodoro.~Lascia cuocere per 30-40 minuti.~Cuoci la pasta al dente, condiscila e dividila in tre porzioni.','La porzione di martedì va in frigorifero (entro 48 ore); le altre due si congelano.'),
+R('po','Pollo al limone e origano','Pranzo','#d99a4e','2 pranzi · mercoledì (wrap) e domenica','300 g|petto di pollo;250 g|patate;150 g|carote;1|piadina;q.b.|hummus;q.b.|cavolo viola','Condisci il pollo con limone e origano e cuocilo tutto insieme.~Condisci patate e carote con olio, sale e origano e arrostiscile nella prima infornata.~Dividi in due: una porzione per il wrap, l’altra per la domenica.~Per il wrap farcisci la piadina con pollo, hummus e cavolo viola.','Il pollo si congela in entrambe le porzioni.'),
+R('ve','Vellutata di zucca e cannellini','Cena','#e8913a','2 cene · martedì e venerdì','500 g|zucca;300 g|cannellini sgocciolati;1|cipolla;q.b.|rosmarino e olio EVO;120 g|pane','Cuoci zucca e cipolla con poca acqua.~Aggiungi i cannellini e frulla.~Dividi in due porzioni e congela.~Servi con crostini di pane tostato.'),
+R('fr','Frittata al forno con spinaci','Cena','#f1cf4e','2 cene · lunedì e giovedì','4|uova;350-400 g|spinaci;30 g|parmigiano;120 g|pane','Cuoci gli spinaci e strizzali bene.~Incorporali alle uova sbattute con il parmigiano.~Cuoci in una piccola teglia a 180 °C per 20-25 minuti.~Taglia in due porzioni e servi con il pane.','Quella di lunedì resta in frigorifero, quella di giovedì va in congelatore.'),
+R('me','Merluzzo con patate e broccoli','Cena','#7fa66b','2 cene · mercoledì e sabato','300-350 g|merluzzo;500 g|patate;400 g|broccoli;q.b.|limone, aglio, prezzemolo','Inforna prima le patate a 200 °C per 20 minuti.~Aggiungi il merluzzo con limone, aglio e prezzemolo fino a cottura.~Lessa i broccoli separatamente.~Dividi in due porzioni e congela.'),
+R('cr','Crostoni con mozzarella, hummus e verdure','Cena','#ddb27a','1 cena · domenica, assemblata sul momento','q.b.|pane tostato;125 g|mozzarella;q.b.|hummus scongelato;q.b.|cavolo viola','Tosta il pane.~Spalma l’hummus e aggiungi la mozzarella.~Completa con il cavolo viola a striscioline.'),
+R('mu','Muffin alla banana, avena e cioccolato','Snack','#b9814b','8 muffin · 10 min + 20-25 min di cottura','2|banane mature;160 g|fiocchi d’avena;2|uova;100 g|yogurt bianco;40 g|cioccolato fondente;6 g|lievito;q.b.|cannella','Schiaccia le banane e incorpora uova e yogurt.~Aggiungi avena, lievito e cioccolato tritato.~Inforna negli stampini a 180 °C per 20-25 minuti.','Due in frigorifero, gli altri congelati singolarmente.'),
+R('bo','Bocconcini al cacao e burro di arachidi','Snack','#6b4a32','10 bocconcini · 10 minuti · senza cottura','80 g|fiocchi d’avena;80 g|burro di arachidi;30 g|miele;15 g|cacao amaro;1|pizzico di sale','Mescola tutti gli ingredienti, con pochissima acqua se serve.~Forma delle palline.~Falle rassodare in frigorifero.','Congela quelle della seconda metà della settimana.'),
+R('mx','Mix di frutta secca e cioccolato','Snack','#c99a5b','5 porzioni · 5 minuti','15 g|mandorle;15 g|noci;10 g|cioccolato fondente','Prepara cinque sacchettini.~In ognuno metti mandorle, noci e cioccolato.','Si tengono in dispensa o nello zaino.'),
+R('hu','Hummus con crackers e carote','Snack','#ebd9ae','4-5 porzioni · 5 minuti','240 g|ceci sgocciolati;20 g|olio EVO;1/2|limone, il succo;15 g|tahina;q.b.|cumino e sale;q.b.|acqua','Frulla tutto con l’acqua quanto basta.~Distribuisci in piccoli contenitori.~Accompagna con crackers integrali o carote.','Una parte serve per il wrap e i crostoni.')];
+const MENU=[['fa','fr'],['ra','ve'],['po','me'],['fa','fr'],['ra','ve'],['ra','me'],['po','cr']];
+let S={v:3,recipes:SEED,plan:{0:{d:MENU,sn:['mu','bo','mx','hu']}}},view='cal',wk=0,ed=null,DB=null,T,mm=0,one=null;
+function mig(){if((S.v||1)<3){((S.v||1)<2?['ra','po']:['po']).forEach(id=>{const i=S.recipes.findIndex(r=>r.id===id);if(i>=0)S.recipes[i]=SEED.find(r=>r.id===id)});S.recipes=S.recipes.filter(r=>r.id!=='pp');for(const k in S.plan)S.plan[k].sn=S.plan[k].sn.filter(i=>i!=='pp');S.v=3;save()}}
+try{const l=localStorage.getItem('mp');if(l)S=JSON.parse(l)}catch(e){}
+mig();
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c8553d',rec=id=>S.recipes.find(r=>r.id===id);
+const W=k=>S.plan[k]||(S.plan[k]={d:Array.from({length:7},()=>['','']),sn:[]});
+const fd=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+const wr=k=>{const a=new Date(2026,10,30+7*k),b=new Date(2026,10,30+7*k+6);return fd(a)+' – '+fd(b)+' '+b.getFullYear()};
+const dn=(k,i)=>['Lun','Mar','Mer','Gio','Ven','Sab','Dom'][i]+' '+new Date(2026,10,30+7*k+i).getDate();
+function save(){try{localStorage.setItem('mp',JSON.stringify(S))}catch(e){alert('Impossibile salvare i dati sul dispositivo.')}}
+function plate(r){let s=[...r.id].reduce((a,c)=>a*31+c.charCodeAt(0),7),n=()=>(s=s*16807%2147483647)/2147483647,c=col(r.color),o='';
+for(let i=0;i<34;i++){const a=n()*6.28,d=27*Math.sqrt(n()),k=n();o+=`<circle cx="${50+d*Math.cos(a)}" cy="${50+d*Math.sin(a)}" r="${1.6+n()*2.6}" fill="${k<.5?c:k<.75?'#fff':'#000'}" opacity="${k<.5?.9:.25}"/>`}
+return `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="47" fill="#00000018"/><circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="39" fill="#f6f1e9"/><circle cx="50" cy="50" r="31" fill="${c}"/>${o}</svg>`}
+function slide(r){return `<section class="sl" style="--c:${col(r.color)}"><div class="l">${plate(r)}</div><div class="r"><div class="tg">${esc(r.tag.toUpperCase())}</div><h2>${esc(r.name)}</h2><div class="m">${esc(r.meta)}</div>
+<div class="lb">INGREDIENTI</div><div class="ig">${r.ings.map(i=>`<div><b class="q">${esc(i[0]||'')}</b> ${esc(i[1]||'')}</div>`).join('')}</div>
+<div class="lb">PROCEDIMENTO</div><ol>${r.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div></section>`}
+function cover(k){const w=W(k),nm=id=>rec(id)?esc(rec(id).name):'–';
+return `<section class="sl cv"><div class="l"><div>Settimana<br>${esc(wr(k))}</div></div><div class="r"><div class="tg">MEAL PREP DELLA DOMENICA</div><h2>Il menu</h2><table><tr><th></th><th>Pranzo</th><th>Cena</th></tr>${w.d.map((x,i)=>`<tr><td><b>${dn(k,i).split(' ')[0]}</b></td><td>${nm(x[0])}</td><td>${nm(x[1])}</td></tr>`).join('')}</table><div class="m">Snack: ${w.sn.map(nm).join(' · ')||'–'}</div></div></section>`}
+function agenda(){const w=W(wk),opt=(t,v)=>'<option value="">—</option>'+S.recipes.filter(r=>r.tag===t).map(r=>`<option value="${r.id}" ${r.id===v?'selected':''}>${esc(r.name)}</option>`).join('');
+const day=i=>{const x=w.d[i],p=dn(wk,i).split(' ');return `<div class="dy"><div class="n"><small>${p[0]}</small><b>${p[1]}</b></div><div><div class="ln"><i>PRANZO</i><select data-s="${i}" data-m="0">${opt('Pranzo',x[0])}</select>${x[0]?`<button class="op" data-o="${x[0]}" title="Apri la slide">↗</button>`:''}</div><div class="ln"><i>CENA</i><select data-s="${i}" data-m="1">${opt('Cena',x[1])}</select>${x[1]?`<button class="op" data-o="${x[1]}" title="Apri la slide">↗</button>`:''}</div></div></div>`};
+const sn=`<div class="dy"><div class="n"><small>Snack</small><b>✦</b></div><div><div class="chips">${w.sn.map(id=>rec(id)?`<span class="chip"><span data-o="${id}">${esc(rec(id).name)}</span><button data-x="${id}">×</button></span>`:'').join('')}</div><select data-a="1"><option value="">+ aggiungi uno snack</option>${S.recipes.filter(r=>r.tag==='Snack'&&!w.sn.includes(r.id)).map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></div></div>`;
+return `<div class="wk ui"><button data-w="-1" ${wk<1?'disabled':''}>‹</button><b>${esc(wr(wk))}</b><button data-w="1">›</button></div><div class="ag"><div class="pg">${[0,1,2,3].map(day).join('')}</div><div class="pg">${[4,5,6].map(day).join('')}${sn}</div></div><p class="hint">Le slide di questa settimana si trovano nella scheda Slide.</p>`}
+function month(){const f=new Date(2026,10+mm,1),first=(f.getDay()+6)%7,n=new Date(2026,11+mm,0).getDate(),st=new Date(2026,10,30);let c='';
+['L','M','M','G','V','S','D'].forEach(x=>c+=`<div class="h">${x}</div>`);for(let i=0;i<first;i++)c+='<div></div>';
+for(let d=1;d<=n;d++){const df=Math.round((new Date(2026,10+mm,d)-st)/864e5);if(df<0){c+=`<button class="off" disabled><b>${d}</b></button>`;continue}
+const k=Math.floor(df/7),x=W(k).d[df%7];c+=`<button data-g="${k}"><b>${d}</b>${x.map(id=>rec(id)?`<em data-o="${id}" style="--c:${col(rec(id).color)}">${esc(rec(id).name)}</em>`:'').join('')}</button>`}
+return `<div class="wk ui"><button data-m2="-1" ${mm<1?'disabled':''}>‹</button><b class="mt">${esc(f.toLocaleDateString('it-IT',{month:'long',year:'numeric'}))}</b><button data-m2="1">›</button></div><div class="mo">${c}</div><p class="hint">Tocca un giorno per aprire la sua settimana. L’agenda parte dal 30 novembre 2026.</p>`}
+function aiview(){return `<div class="settings"><h2>Strumenti</h2><p>Importa ricette e menu in formato JSON, oppure crea una ricetta dalla scheda Ricette. Per generare un menu con ChatGPT, usa il prompt qui sotto e incolla la risposta.</p><button data-prompt="1">Copia prompt per ChatGPT</button><textarea id="ait" placeholder="Incolla il JSON delle ricette"></textarea><button class="p" data-ai="1">Importa nella settimana ${esc(wr(wk))}</button><span id="aim" class="hint"></span><h3>Backup e impostazioni</h3><button data-backup="1">Esporta tutti i dati</button><label>Ripristina backup<input type="file" id="restore" accept=".json,application/json"></label><button data-theme="1">Cambia tema</button><p class="hint">I dati sono salvati su questo dispositivo. Nessuna sincronizzazione automatica.</p></div>`}
+const promptText='Genera un menu meal prep in italiano, senza peperoni. Rispondi solo con JSON valido: {"recipes":[{"name":"Nome","tag":"Pranzo","meta":"2 porzioni","color":"#c8553d","ings":[["160 g","farro"]],"steps":["Cuoci il farro"],"note":"Conservazione"}],"week":{"days":[{"l":"Nome","d":"Nome cena"}],"snacks":[]}}. Inserisci 7 giorni da lunedì a domenica, usa tag Pranzo, Cena o Snack e nomi esatti delle ricette.';
+function run(){const t=$('#ait'),m=$('#aim');try{const o=JSON.parse(t.value.trim().replace(/^```(?:json)?\s*|\s*```$/g,''));if(!Array.isArray(o.recipes))throw Error();const fresh=o.recipes.map((r,i)=>{if(typeof r.name!=='string'||!Array.isArray(r.ings)||!Array.isArray(r.steps)||!['Pranzo','Cena','Snack'].includes(r.tag))throw Error();return {id:'r'+Date.now().toString(36)+i,name:r.name,tag:r.tag,meta:String(r.meta||''),color:col(r.color),ings:r.ings.map(a=>[String(a[0]||''),String(a[1]||'')]),steps:r.steps.map(String),note:String(r.note||'')}});if(o.week&&(!Array.isArray(o.week.days)||o.week.days.length!==7||!Array.isArray(o.week.snacks)))throw Error();fresh.forEach(r=>{if(!S.recipes.some(x=>x.name.toLowerCase()===r.name.toLowerCase()))S.recipes.push(r)});const id=n=>S.recipes.find(r=>r.name.toLowerCase()===String(n||'').toLowerCase())?.id||'';if(o.week){W(wk).d=o.week.days.map(x=>[id(x?.l),id(x?.d)]);W(wk).sn=o.week.snacks.map(id).filter(Boolean)}save();t.value='';m.textContent='Importazione completata.'}catch(e){m.textContent='JSON non valido: controlla il formato.'}}
+function render(){
+$('#nav').innerHTML=[['mo','Mese'],['cal','Settimana'],['rec','Ricette'],['ai','Strumenti'],['sl','Slide']].map(v=>`<button data-v="${v[0]}" class="${view===v[0]?'on':''}">${v[1]}</button>`).join('');
+let h='';
+const wb=`<div class="wk ui"><button data-w="-1" ${wk<1?'disabled':''}>‹</button><b>${esc(wr(wk))}</b><button data-w="1">›</button></div>`;
+if(view==='cal')h=agenda();if(view==='mo')h=month();if(view==='ai')h=aiview();if(view==='one'){const r=rec(one);h='<p class="ui"><button data-v="cal">‹ Torna all’agenda</button> <button class="p" data-p="1">Stampa / salva PDF</button></p>'+(r?slide(r):'<p>Ricetta non trovata.</p>')}if(0){const w=W(wk),opt=(t,v)=>'<option value="">–</option>'+S.recipes.filter(r=>r.tag===t).map(r=>`<option value="${r.id}" ${r.id===v?'selected':''}>${esc(r.name)}</option>`).join('');
+h=wb+'<div class="days">'+w.d.map((x,i)=>`<div class="d"><h3>${dn(wk,i)}</h3><label>Pranzo</label><select data-s="${i}" data-m="0">${opt('Pranzo',x[0])}</select><label>Cena</label><select data-s="${i}" data-m="1">${opt('Cena',x[1])}</select></div>`).join('')+'</div>'+
+`<h3>Snack della settimana</h3><div class="chips">${w.sn.map(id=>rec(id)?`<span class="chip">${esc(rec(id).name)}<button data-x="${id}">×</button></span>`:'').join('')}</div><select data-a="1"><option value="">+ aggiungi uno snack</option>${S.recipes.filter(r=>r.tag==='Snack'&&!w.sn.includes(r.id)).map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select><p class="hint">Le slide di questa settimana si trovano nella scheda Slide.</p>`}
+if(view==='rec'){const e=ed&&rec(ed)||{name:'',tag:'Pranzo',color:'#c8553d',meta:'',ings:[],steps:[],note:''};
+h=S.recipes.map(r=>`<div class="card"><i class="dot" style="background:${col(r.color)}"></i><span>${esc(r.name)}<small>${esc(r.tag)} · ${esc(r.meta)}</small></span><button data-e="${r.id}">Modifica</button><button data-r="${r.id}">Elimina</button></div>`).join('')+
+`<form id="f"><h3>${ed?'Modifica ricetta':'Nuova ricetta'}</h3><input id="f1" placeholder="Nome" value="${esc(e.name)}" required><select id="f2">${['Pranzo','Cena','Snack'].map(t=>`<option ${t===e.tag?'selected':''}>${t}</option>`).join('')}</select><input id="f3" placeholder="Es. 2 pranzi · lunedì e giovedì" value="${esc(e.meta)}"><textarea id="f4" placeholder="Ingredienti, uno per riga: 160 g | farro">${esc(e.ings.map(i=>i.join(' | ')).join('\n'))}</textarea><textarea id="f5" placeholder="Procedimento, un passaggio per riga">${esc(e.steps.join('\n'))}</textarea><input id="f6" placeholder="Nota (facoltativa)" value="${esc(e.note)}"><label class="hint">Colore del piatto <input id="f7" type="color" value="${col(e.color)}"></label><div><button class="p" type="submit">Salva ricetta</button> ${ed?'<button type="button" data-c="1">Annulla</button>':''}</div></form>`}
+if(view==='sl'){const w=W(wk),ids=[...new Set([...w.d.flat(),...w.sn].filter(Boolean))];
+h=wb+`<p class="ui"><button class="p" data-p="1">Stampa / salva PDF</button></p>`+cover(wk)+ids.map(id=>rec(id)?slide(rec(id)):'').join('')}
+$('#main').innerHTML=h}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){one=o.dataset.o;view='one';render();scrollTo(0,0);return}if(e.target.closest('[data-ai]')){run();return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.v)view=d.v;else if(d.g){wk=+d.g;view='cal'}else if(d.m2)mm=Math.max(0,mm+ +d.m2);else if(d.w)wk=Math.max(0,wk+ +d.w);else if(d.x){const w=W(wk);w.sn=w.sn.filter(i=>i!==d.x);save()}
+else if(d.e)ed=d.e;else if(d.c)ed=null;else if(d.r){if(!confirm('Eliminare questa ricetta?'))return;S.recipes=S.recipes.filter(r=>r.id!==d.r);for(const w of Object.values(S.plan)){w.d=w.d.map(x=>x.map(i=>i===d.r?'':i));w.sn=w.sn.filter(i=>i!==d.r)}save()}else if(d.p){print();return}else return;
+render();if(d.e)scrollTo(0,document.body.scrollHeight)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(d.s!==undefined){W(wk).d[+d.s][+d.m]=t.value;save();render()}else if(d.a&&t.value){W(wk).sn.push(t.value);save();render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const v=i=>$('#f'+i).value.trim(),L=i=>v(i).split('\n').map(x=>x.trim()).filter(Boolean);
+const r={id:ed||'r'+Date.now().toString(36),name:v(1),tag:v(2),meta:v(3),ings:L(4).map(x=>{const p=x.split('|');return p.length>1?[p[0].trim(),p.slice(1).join('|').trim()]:['',x]}),steps:L(5),note:v(6),color:col(v(7))};
+const i=S.recipes.findIndex(x=>x.id===r.id);i<0?S.recipes.push(r):S.recipes[i]=r;ed=null;save();render()});
+render();
+document.documentElement.dataset.theme=localStorage.getItem('mp-theme')||'';
+document.addEventListener('click',async e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.prompt){try{await navigator.clipboard.writeText(promptText);alert('Prompt copiato')}catch(e){$('#ait').value=promptText}}if(d.backup){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='meal-prep-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}if(d.theme){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('mp-theme',t)}});
+document.addEventListener('change',async e=>{if(e.target.id!=='restore'||!e.target.files[0])return;try{const o=JSON.parse(await e.target.files[0].text());if(!Array.isArray(o.recipes)||!o.plan||!o.recipes.every(r=>/^[a-z0-9]+$/i.test(r.id)&&typeof r.name==='string'&&typeof r.tag==='string'&&Array.isArray(r.ings)&&Array.isArray(r.steps))||!Object.values(o.plan).every(w=>Array.isArray(w.d)&&w.d.length===7&&w.d.every(x=>Array.isArray(x)&&x.length===2)&&Array.isArray(w.sn)))throw Error();if(confirm('Sostituire i dati attuali con il backup?')){S=o;save();render()}}catch(e){alert('Backup non valido')}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn);
+</script></body></html>
